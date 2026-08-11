@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soporte · FROG</title>
+<meta name="description" content="Ayuda y contacto de FROG, la app para ponerte límites de tiempo de pantalla.">
+<style>
+  /* Un solo archivo, sin dependencias externas: ni fuentes de Google ni CSS
+     remoto. Así la página carga siempre, funciona sin conexión a terceros y no
+     manda una sola petición a nadie — que es coherente con lo que promete la
+     propia app. */
+  :root {
+    --fondo: #f7f5f1;
+    --superficie: #ffffff;
+    --texto: #1d1b18;
+    --suave: #5f5b54;
+    --verde: #1b8743;
+    --verde-claro: #e8f3ec;
+    --borde: #e4e0d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #121110;
+      --superficie: #1e1d1b;
+      --texto: #f2efe9;
+      --suave: #a8a49c;
+      --verde: #5ac97a;
+      --verde-claro: #17301f;
+      --borde: #2e2c28;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 20px 64px;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .contenido { max-width: 720px; margin: 0 auto; }
+  header { padding: 56px 0 32px; }
+  .marca {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--verde);
+    font-weight: 700;
+  }
+  h1 { font-size: 34px; line-height: 1.2; margin: 10px 0 12px; letter-spacing: -0.4px; }
+  h2 { font-size: 22px; margin: 44px 0 14px; letter-spacing: -0.2px; }
+  .entradilla { color: var(--suave); font-size: 18px; margin: 0; }
+  .tarjeta {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 18px 0;
+  }
+  .contacto { background: var(--verde-claro); border-color: transparent; }
+  /* El correo es largo (26 caracteres) y a 19 px se salía del recuadro en
+     pantallas estrechas. Se reduce un punto y se le permite partir. */
+  .contacto a { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+  details {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 4px 20px;
+    margin: 10px 0;
+  }
+  details[open] { padding-bottom: 14px; }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 16px 0;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: " +"; color: var(--verde); float: right; font-weight: 700; }
+  details[open] summary::after { content: " −"; }
+  details p { margin: 0 0 12px; color: var(--suave); }
+  details p:last-child { margin-bottom: 4px; }
+  a { color: var(--verde); overflow-wrap: anywhere; }
+  code {
+    background: var(--verde-claro);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borde);
+    color: var(--suave);
+    font-size: 15px;
+  }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="contenido">
+
+<header>
+  <span class="marca">FROG</span>
+  <h1>Soporte</h1>
+  <p class="entradilla">
+    FROG te ayuda a usar menos el móvil poniéndote límites que iOS aplica de
+    verdad. Si algo no va como esperabas, aquí abajo está casi todo.
+  </p>
+</header>
+
+<div class="tarjeta contacto">
+  <strong>¿No encuentras lo que buscas?</strong>
+  <p style="margin:8px 0 0">
+    Escribe a <a href="mailto:frogstopscrolling@gmail.com">frogstopscrolling@gmail.com</a>
+    y te contesto lo antes que pueda.
+  </p>
+  <p style="margin:8px 0 0; font-size:15px; color:var(--suave)">
+    Si es un problema con un bloqueo, cuéntame qué versión de iOS tienes y qué
+    esperabas que pasara. Ayuda mucho.
+  </p>
+</div>
+
+<h2>Problemas más frecuentes</h2>
+
+<details>
+  <summary>He creado un bloqueo pero las apps se siguen abriendo</summary>
+  <p>
+    Casi siempre falta el <strong>permiso de Tiempo de uso</strong>. Es lo único
+    que permite a una app impedir que otra se abra, y lo concede iOS, no FROG.
+  </p>
+  <p>
+    Si falta, verás un aviso naranja en la pantalla de Inicio: tócalo y acepta la
+    hoja del sistema. También puedes concederlo desde Ajustes de FROG.
+  </p>
+  <p>
+    Ese permiso necesita que el iPhone tenga la sesión de iCloud iniciada. Si tu
+    cuenta pertenece a una familia y eres menor, lo concede quien te tutele.
+  </p>
+</details>
+
+<details>
+  <summary>Los minutos de uso tardan en actualizarse</summary>
+  <p>
+    Es normal y no es un fallo. iOS no le cuenta a las apps tu uso en tiempo
+    real: lo comunica por tramos y con retraso, a veces de varios minutos.
+  </p>
+  <p>
+    FROG te dice cuándo fue la última lectura en vez de fingir que la cifra es
+    del segundo. Por eso a veces el bloqueo llega un poco después de agotar tu
+    límite exacto.
+  </p>
+</details>
+
+<details>
+  <summary>Se me ha bloqueado antes de tiempo</summary>
+  <p>
+    Comprueba dos cosas. Primera: si usas el modo Personalizado, puede que ese
+    día tenga su propio tope, más bajo que el semanal. La pantalla de bloqueo te
+    dice cuál de los dos ha saltado.
+  </p>
+  <p>
+    Segunda: si vienes de una versión antigua de FROG y habías eliminado
+    bloqueos, podían quedar restos aplicándose. Se limpian solos al abrir la app.
+    Si te sigue pasando, escríbeme.
+  </p>
+</details>
+
+<details>
+  <summary>Necesito más tiempo. ¿Cómo lo consigo?</summary>
+  <p>
+    En la pantalla de bloqueo, pulsa <em>«Necesito 10 minutos más»</em>, abre
+    FROG y espera sin salir de esa pantalla. La primera vez son 30 segundos, y
+    cada vez siguiente cuesta el doble, con un máximo de cuatro al día.
+  </p>
+  <p>
+    No hay forma de pagar por saltarse un límite, ni de ver un anuncio para
+    conseguirlo. El precio es esperar, a propósito.
+  </p>
+</details>
+
+<details>
+  <summary>Quiero que un día concreto no se pueda usar nada</summary>
+  <p>
+    Usa el modo <strong>Personalizado</strong>. En el detalle del bloqueo verás
+    los siete días con su tiempo al lado: toca el de ese día y elige
+    <em>«Cerrado · no se abre»</em>.
+  </p>
+  <p>
+    Un día cerrado no se puede extender. Para eso lo cerraste.
+  </p>
+</details>
+
+<details>
+  <summary>¿Puedo poner horarios en los que no se abra nada?</summary>
+  <p>
+    Sí. En el modo Personalizado, toca el icono de ajustes a la derecha de un día
+    y añade una franja horaria. Durante esa franja las apps de ese bloqueo no se
+    abren, independientemente del tiempo que te quede.
+  </p>
+</details>
+
+<details>
+  <summary>He eliminado un bloqueo y quiero recuperarlo</summary>
+  <p>
+    No se puede: al eliminarlo se borra su configuración. El histórico de uso sí
+    se conserva, así que tus estadísticas y tu racha no se pierden.
+  </p>
+</details>
+
+<details>
+  <summary>No me llegan los avisos</summary>
+  <p>
+    El permiso de notificaciones se pide después de activar tu primer bloqueo. Si
+    lo denegaste, puedes activarlo en Ajustes de FROG, o en Ajustes de iOS si ya
+    lo rechazaste una vez.
+  </p>
+  <p>
+    Ten en cuenta que cada aviso se manda <strong>una sola vez por bloqueo y
+    día</strong>. Y el de «vas por la mitad» se entrega en silencio a propósito,
+    para respetar el Modo Concentración: puede pasarte desapercibido.
+  </p>
+</details>
+
+<h2>Cómo funciona</h2>
+
+<details>
+  <summary>¿Se puede saltar el bloqueo?</summary>
+  <p>
+    Sí, y conviene saberlo. Cualquiera con acceso al teléfono puede desinstalar
+    FROG, apagar un bloqueo o retirar el permiso desde Ajustes de iOS.
+  </p>
+  <p>
+    FROG es una ayuda para tu voluntad, no un candado. No intenta impedirte que
+    cambies de idea: intenta que cambiar de idea cueste lo suficiente como para
+    que te lo pienses.
+  </p>
+</details>
+
+<details>
+  <summary>¿Qué datos recogéis?</summary>
+  <p>
+    Ninguno. FROG no tiene servidores, ni cuentas, ni analítica, ni publicidad, y
+    no hace ninguna petición de red. Todo se calcula y se guarda en tu iPhone, y
+    desaparece al desinstalar la app.
+  </p>
+  <p>
+    Ni siquiera puede saber qué aplicaciones has elegido limitar: el selector es
+    de Apple y devuelve identificadores cifrados que la app no puede leer.
+  </p>
+  <p>Está detallado en la <a href="privacidad.html">política de privacidad</a>.</p>
+</details>
+
+<details>
+  <summary>¿Funciona sin conexión?</summary>
+  <p>Sí, siempre. La app no usa internet para nada.</p>
+</details>
+
+<details>
+  <summary>¿Es una app de control parental?</summary>
+  <p>
+    No. FROG está pensada para que te pongas límites <em>a ti mismo</em> en tu
+    propio dispositivo. No permite supervisar el teléfono de otra persona ni
+    enviar información a nadie.
+  </p>
+</details>
+
+<details>
+  <summary>¿Qué necesito para usarla?</summary>
+  <p>
+    Un iPhone con iOS 17 o posterior, y conceder el permiso de Tiempo de uso.
+  </p>
+  <p>
+    A partir de iOS 17.4 la medición del uso es bastante más precisa. En
+    versiones anteriores FROG sigue bloqueando, pero no puede enseñarte los
+    minutos consumidos.
+  </p>
+</details>
+
+<footer>
+  <p>
+    <a href="privacidad.html">Política de privacidad</a> ·
+    <a href="condiciones.html">Condiciones de uso</a> ·
+    <a href="mailto:frogstopscrolling@gmail.com">frogstopscrolling@gmail.com</a>
+  </p>
+  <p>© 2026 Javier Poves Ruiz</p>
+</footer>
+
+</div>
+</body>
+</html>
